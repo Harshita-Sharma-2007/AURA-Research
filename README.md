@@ -1,8 +1,8 @@
 # AURA-Research
 An open-source research framework for ASL MRI quality control, artifact analysis, machine learning, and intelligent agent-based medical imaging evaluation.
 
-> **Status: Phases 1–3 Implemented (Scaffolding, NIfTI Exploration, and ASL Metadata Analysis)**
-> No machine learning models, quality control algorithms, AI agents, diagnostic tools, or research experiments have been implemented or completed yet. All demonstrations and tests currently use synthetic data only.
+> **Status: Phases 1–4 Implemented (Scaffolding, NIfTI Exploration, ASL Metadata Analysis, and Quantitative QC Indicators)**
+> No machine learning models, AI agents, diagnostic tools, clinical thresholds, or research experiments have been implemented or completed yet. All demonstrations and tests currently use synthetic data only.
 
 ## Implementation Progress
 
@@ -11,7 +11,8 @@ An open-source research framework for ASL MRI quality control, artifact analysis
 | **Phase 1** | Repository structure, package scaffolding, `.gitignore`, import tests | Implemented | [docs/research_scope.md](docs/research_scope.md) |
 | **Phase 2** | NIfTI MRI data exploration using Python & NiBabel (synthetic demo data) | Implemented | [docs/nifti_data_exploration.md](docs/nifti_data_exploration.md) |
 | **Phase 3** | NIfTI header analysis, BIDS ASL JSON/TSV parsing, structural validation & reporting | Implemented | [docs/asl_metadata_analysis.md](docs/asl_metadata_analysis.md) |
-| **Future Phases** | Preprocessing, QC metrics, artifact analysis, ML models, explainability, AI agents | Planned | [docs/research_scope.md](docs/research_scope.md) |
+| **Phase 4** | Descriptive quantitative QC metrics (intensity, temporal, ASL paired, motion-sensitive indicators, reporting) | Implemented | [docs/quantitative_asl_qc.md](docs/quantitative_asl_qc.md) |
+| **Future Phases** | Preprocessing, artifact analysis, ML models, explainability, AI agents | Planned | [docs/research_scope.md](docs/research_scope.md) |
 
 ## Project Overview
 
