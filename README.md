@@ -1,8 +1,8 @@
 # AURA-Research
 An open-source research framework for ASL MRI quality control, artifact analysis, machine learning, and intelligent agent-based medical imaging evaluation.
 
-> **Status: Phases 1–4 Implemented (Scaffolding, NIfTI Exploration, ASL Metadata Analysis, and Quantitative QC Indicators)**
-> No machine learning models, AI agents, diagnostic tools, clinical thresholds, or research experiments have been implemented or completed yet. All demonstrations and tests currently use synthetic data only.
+> **Status: Phases 1–4 + 5A Implemented (Scaffolding, NIfTI Exploration, ASL Metadata, Quantitative QC Indicators, and Feature Extraction Infrastructure)**
+> No machine learning models have been trained, no AI agents or diagnostic tools are implemented, and no clinical thresholds or research experiment results exist. All demonstrations and tests use synthetic data only.
 
 ## Implementation Progress
 
@@ -12,7 +12,9 @@ An open-source research framework for ASL MRI quality control, artifact analysis
 | **Phase 2** | NIfTI MRI data exploration using Python & NiBabel (synthetic demo data) | Implemented | [docs/nifti_data_exploration.md](docs/nifti_data_exploration.md) |
 | **Phase 3** | NIfTI header analysis, BIDS ASL JSON/TSV parsing, structural validation & reporting | Implemented | [docs/asl_metadata_analysis.md](docs/asl_metadata_analysis.md) |
 | **Phase 4** | Descriptive quantitative QC metrics (intensity, temporal, ASL paired, motion-sensitive indicators, reporting) | Implemented | [docs/quantitative_asl_qc.md](docs/quantitative_asl_qc.md) |
-| **Future Phases** | Preprocessing, artifact analysis, ML models, explainability, AI agents | Planned | [docs/research_scope.md](docs/research_scope.md) |
+| **Phase 5 Audit** | ML readiness audit (real data & labels absent; supervised ML deferred) | Completed | [docs/phase5_ml_readiness_audit.md](docs/phase5_ml_readiness_audit.md) |
+| **Phase 5A** | QC feature extraction infrastructure & deterministic CSV export (no ML training) | Implemented | [docs/qc_feature_extraction.md](docs/qc_feature_extraction.md) |
+| **Future Phases** | Preprocessing, artifact analysis, ML experiments (pending real labeled data), explainability, AI agents | Planned | [docs/research_scope.md](docs/research_scope.md) |
 
 ## Project Overview
 
