@@ -30,6 +30,13 @@ from nibabel.filebasedimages import ImageFileError
 VALID_NIFTI_SUFFIXES = (".nii", ".nii.gz")
 AXIS_VIEW_NAMES = {0: "Sagittal (axis 0)", 1: "Coronal (axis 1)", 2: "Axial (axis 2)"}
 SYNTHETIC_HEADER_DESCRIPTION = b"SYNTHETIC DEMO VOLUME - NOT REAL MRI DATA"
+NIFTI_XFORM_CODES = {
+    0: "unknown",
+    1: "scanner_anat",
+    2: "aligned_anat",
+    3: "talairach",
+    4: "mni_152",
+}
 
 
 def _validate_nifti_path(file_path: str | Path, must_exist: bool) -> Path:
@@ -195,6 +202,88 @@ def format_nifti_summary(summary: dict[str, Any]) -> str:
         f"Min intensity    : {summary['min_value']:.4f}\n"
         f"Max intensity    : {summary['max_value']:.4f}\n"
         f"Mean intensity   : {summary['mean_value']:.4f}\n"
+        f"Affine matrix    :\n{affine_str}"
+    )
+
+
+def _clean_header_float(value: Any) -> float | None:
+    """Convert a NIfTI header scalar to float, returning ``None`` for NaN/missing."""
+    if value is None:
+        return None
+    val = float(value)
+    return None if math.isnan(val) else val
+
+
+def inspect_nifti_header(img: nib.Nifti1Image | nib.Nifti2Image) -> dict[str, Any]:
+    """Inspect detailed NIfTI header fields, reusing :func:`get_nifti_summary`.
+
+    Adds header-level metadata relevant to MRI data provenance and geometry
+    without duplicating Phase 2 extraction logic:
+    - ``temporal_units`` (e.g. ``"sec"``, ``"msec"``, ``"unknown"``)
+    - ``qform_code`` and ``qform_code_name``
+    - ``sform_code`` and ``sform_code_name``
+    - ``scl_slope`` and ``scl_inter`` (intensity scaling; ``None`` if unset/NaN)
+    - ``description`` (decoded ``descrip`` header string)
+    """
+    validated_img = _validate_nifti_image(img)
+    base_summary = get_nifti_summary(validated_img)
+    header = validated_img.header
+
+    spatial_units, temporal_units = header.get_xyzt_units()
+    _, qform_code = header.get_qform(coded=True)
+    _, sform_code = header.get_sform(coded=True)
+    q_code = int(qform_code)
+    s_code = int(sform_code)
+
+    raw_descrip = header["descrip"]
+    if isinstance(raw_descrip, np.ndarray) or hasattr(raw_descrip, "tobytes"):
+        description = (
+            raw_descrip.tobytes().decode("ascii", errors="ignore").strip("\x00 ").strip()
+        )
+    else:
+        description = str(raw_descrip).strip()
+
+    return {
+        "shape": base_summary["shape"],
+        "ndim": base_summary["ndim"],
+        "dtype": base_summary["dtype"],
+        "voxel_spacing": base_summary["voxel_spacing"],
+        "spatial_units": str(spatial_units),
+        "temporal_units": str(temporal_units),
+        "orientation": base_summary["orientation"],
+        "affine": base_summary["affine"],
+        "qform_code": q_code,
+        "qform_code_name": NIFTI_XFORM_CODES.get(q_code, f"code_{q_code}"),
+        "sform_code": s_code,
+        "sform_code_name": NIFTI_XFORM_CODES.get(s_code, f"code_{s_code}"),
+        "scl_slope": _clean_header_float(header.get("scl_slope")),
+        "scl_inter": _clean_header_float(header.get("scl_inter")),
+        "description": description,
+    }
+
+
+def format_nifti_header_report(header_info: dict[str, Any]) -> str:
+    """Format the output of :func:`inspect_nifti_header` as readable text."""
+    spacing_str = ", ".join(f"{val:.3f}" for val in header_info["voxel_spacing"])
+    orientation_str = "".join(header_info["orientation"])
+    affine_str = np.array2string(header_info["affine"], precision=3, suppress_small=True)
+    slope = "unset" if header_info["scl_slope"] is None else f"{header_info['scl_slope']:.6g}"
+    inter = "unset" if header_info["scl_inter"] is None else f"{header_info['scl_inter']:.6g}"
+
+    return (
+        "NIfTI Header Analysis\n"
+        "---------------------\n"
+        f"Image shape      : {header_info['shape']} ({header_info['ndim']}D)\n"
+        f"Voxel spacing    : ({spacing_str})\n"
+        f"Stored dtype     : {header_info['dtype']}\n"
+        f"Spatial units    : {header_info['spatial_units'] or 'unknown'}\n"
+        f"Temporal units   : {header_info['temporal_units'] or 'unknown'}\n"
+        f"Axis orientation : {orientation_str}\n"
+        f"qform code       : {header_info['qform_code']} ({header_info['qform_code_name']})\n"
+        f"sform code       : {header_info['sform_code']} ({header_info['sform_code_name']})\n"
+        f"Scaling (slope)  : {slope}\n"
+        f"Scaling (inter)  : {inter}\n"
+        f"Description      : {header_info['description'] or '(empty)'}\n"
         f"Affine matrix    :\n{affine_str}"
     )
 
