@@ -221,3 +221,55 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ------------------------------------------------------------------------------
+# AURA-Research: Medical imaging data, experiment outputs, and temporary files
+# ------------------------------------------------------------------------------
+# Raw and processed data directories (preserve .gitkeep placeholders)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Raw and derived medical imaging formats
+*.nii
+*.nii.gz
+*.dcm
+*.DCM
+*.ima
+*.IMA
+*.mgh
+*.mgz
+*.nrrd
+*.nhdr
+*.hdr
+*.img
+*.bvec
+*.bval
+*.parquet
+*.feather
+
+# Serialized arrays, models, and temporary outputs
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.ckpt
+experiments/*
+!experiments/.gitkeep
+
+# Temporary and OS-generated files
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
