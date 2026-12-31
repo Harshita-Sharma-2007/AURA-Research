@@ -1,8 +1,8 @@
 # AURA-Research
 An open-source research framework for ASL MRI quality control, artifact analysis, machine learning, and intelligent agent-based medical imaging evaluation.
 
-> **Status: Phases 1–4 + 5A Implemented (Scaffolding, NIfTI Exploration, ASL Metadata, Quantitative QC Indicators, and Feature Extraction Infrastructure)**
-> No machine learning models have been trained, no AI agents or diagnostic tools are implemented, and no clinical thresholds or research experiment results exist. All demonstrations and tests use synthetic data only.
+> **Status: Phases 1–4, 5A, 6, 7 & 8 Implemented (Scaffolding, NIfTI Exploration, ASL Metadata, Quantitative QC Indicators, Feature Extraction, XAI Interpretation Metadata, Deterministic QC Workflow Agent, and Software Benchmarking)**
+> No machine learning models have been trained, no external LLM APIs are called, no SHAP/LIME scores or predictions exist, no diagnostic tools are implemented, and no clinical thresholds exist.
 
 ## Implementation Progress
 
@@ -14,7 +14,11 @@ An open-source research framework for ASL MRI quality control, artifact analysis
 | **Phase 4** | Descriptive quantitative QC metrics (intensity, temporal, ASL paired, motion-sensitive indicators, reporting) | Implemented | [docs/quantitative_asl_qc.md](docs/quantitative_asl_qc.md) |
 | **Phase 5 Audit** | ML readiness audit (real data & labels absent; supervised ML deferred) | Completed | [docs/phase5_ml_readiness_audit.md](docs/phase5_ml_readiness_audit.md) |
 | **Phase 5A** | QC feature extraction infrastructure & deterministic CSV export (no ML training) | Implemented | [docs/qc_feature_extraction.md](docs/qc_feature_extraction.md) |
-| **Future Phases** | Preprocessing, artifact analysis, ML experiments (pending real labeled data), explainability, AI agents | Planned | [docs/research_scope.md](docs/research_scope.md) |
+| **Phase 5 Data Research** | Survey of candidate public ASL MRI datasets & licenses | Completed | [docs/asl_mri_dataset_research.md](docs/asl_mri_dataset_research.md) |
+| **Phase 6** | Explainable AI foundations & interpretation metadata for all 44 features (no SHAP/model scores) | Implemented | [docs/explainable_ai_foundations.md](docs/explainable_ai_foundations.md) |
+| **Phase 7** | Deterministic ASL MRI QC workflow orchestrator reusing Phases 2–6 (no LLM APIs/ML) | Implemented | [docs/asl_qc_workflow_agent.md](docs/asl_qc_workflow_agent.md) |
+| **Phase 8** | Reproducible software benchmarking framework on synthetic fixtures (`perf_counter`, JSON export) | Implemented | [docs/benchmarking_and_evaluation.md](docs/benchmarking_and_evaluation.md) |
+| **Future Phases** | Preprocessing, artifact analysis, real-data QC testing, ML experiments & real XAI (pending labeled data) | Planned | [docs/research_scope.md](docs/research_scope.md) |
 
 ## Project Overview
 
