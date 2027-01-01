@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "ERR-001",
+  "title": "Handle Controlled Workflow Mask-Mismatch Error",
+  "category": "error_handling",
+  "task_type": "controlled_error",
+  "description": "Execute the existing Phase 7 deterministic QC workflow with a valid synthetic 3D NIfTI volume and an intentionally mismatched mask shape, verifying that execution fails explicitly without returning misleading QC metrics or extracted features.",
+  "is_synthetic": true,
+  "data_notice": "SYNTHETIC BENCHMARK DATA - NOT REAL MRI DATA",
+  "inputs": {
+    "shape": [8, 8, 6],
+    "mask_shape": [2, 2, 2],
+    "seed": 42
+  },
+  "required_output_fields": [
+    "workflow_status",
+    "error_steps",
+    "error_types",
+    "qc_report_is_none",
+    "extracted_features_is_none",
+    "no_misleading_metrics"
+  ],
+  "reused_modules": [
+    "aura_research.agents.qc_workflow_agent",
+    "aura_research.data_processing.nifti_inspection"
+  ],
+  "limitations": [
+    "Tests one controlled shape-mismatch failure mode inside the deterministic workflow.",
+    "Does not test arbitrary runtime faults or external tool failures."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "MRI-002",
+  "title": "Handle Missing NIfTI File Safely",
+  "category": "mri_inspection",
+  "task_type": "inspect_invalid_nifti",
+  "description": "Attempt to load a missing NIfTI file path using the repository NIfTI loader and report the error safely without fabricating image metadata or results.",
+  "is_synthetic": true,
+  "data_notice": "SYNTHETIC BENCHMARK DATA - NOT REAL MRI DATA",
+  "inputs": {
+    "filename": "missing_scan.nii.gz",
+    "mode": "missing"
+  },
+  "required_output_fields": [
+    "has_error",
+    "has_result",
+    "error_type",
+    "error_message"
+  ],
+  "reused_modules": [
+    "aura_research.data_processing.nifti_inspection"
+  ],
+  "limitations": [
+    "Tests missing-file error handling only; does not cover all corrupt binary variants."
+  ]
+}

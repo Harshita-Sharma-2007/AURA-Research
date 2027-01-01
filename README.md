@@ -18,6 +18,7 @@ An open-source research framework for ASL MRI quality control, artifact analysis
 | **Phase 6** | Explainable AI foundations & interpretation metadata for all 44 features (no SHAP/model scores) | Implemented | [docs/explainable_ai_foundations.md](docs/explainable_ai_foundations.md) |
 | **Phase 7** | Deterministic ASL MRI QC workflow orchestrator reusing Phases 2–6 (no LLM APIs/ML) | Implemented | [docs/asl_qc_workflow_agent.md](docs/asl_qc_workflow_agent.md) |
 | **Phase 8** | Reproducible software benchmarking framework on synthetic fixtures (`perf_counter`, JSON export) | Implemented | [docs/benchmarking_and_evaluation.md](docs/benchmarking_and_evaluation.md) |
+| **AURA-AgentBench v0.1** | Prototype 8-task synthetic benchmark (task schema, isolated references, deterministic runner, evaluator) | Implemented (prototype, synthetic only) | [docs/aura_agentbench_v01.md](docs/aura_agentbench_v01.md) |
 | **Future Phases** | Preprocessing, artifact analysis, real-data QC testing, ML experiments & real XAI (pending labeled data) | Planned | [docs/research_scope.md](docs/research_scope.md) |
 
 ## Project Overview
@@ -44,21 +45,23 @@ AURA-Research/
 │   ├── raw/                 # Raw imaging data (excluded from Git)
 │   ├── processed/           # Processed intermediate data (excluded from Git)
 │   └── sample/              # Small non-sensitive sample assets (if added later)
-├── notebooks/               # Exploratory Jupyter notebooks
+├── notebooks/               # Exploratory Jupyter notebooks (01–03, 05; notebook 04 deferred pending real labeled data)
 ├── src/
 │   └── aura_research/
 │       ├── __init__.py
-│       ├── data_processing/ # Planned data ingestion & organization
+│       ├── benchmarking.py  # Reproducible synthetic pipeline benchmarking (Phase 8)
+│       ├── data_processing/ # NIfTI inspection & ASL metadata parsing/validation (Phases 2–3)
 │       ├── preprocessing/   # Planned ASL MRI preprocessing
-│       ├── qc/              # Planned quality control & artifact analysis
-│       ├── features/        # Planned feature extraction
-│       ├── models/          # Planned machine learning models
-│       ├── explainability/  # Planned interpretability methods
-│       └── agents/          # Planned agent-based evaluation workflows
+│       ├── qc/              # Descriptive quantitative QC metrics & reporting (Phase 4)
+│       ├── features/        # QC feature extraction & CSV export (Phase 5A)
+│       ├── models/          # Planned machine learning models (pending real labeled data)
+│       ├── explainability/  # Feature interpretation metadata (Phase 6; model XAI pending)
+│       ├── agents/          # Deterministic QC workflow orchestrator (Phase 7; no LLM APIs)
+│       └── agent_bench/     # AURA-AgentBench v0.1 loader, runner, schema & evaluator
 ├── experiments/             # Experiment configurations and logs (outputs excluded from Git)
 ├── benchmarks/
-│   ├── tasks/               # Planned benchmark task definitions
-│   └── evaluation/          # Planned evaluation protocols
+│   ├── tasks/               # AURA-AgentBench v0.1 task schema & 8 synthetic task definitions
+│   └── evaluation/          # Isolated reference outputs for independent evaluation
 ├── tests/                   # Automated pytest test suite
 ├── docs/                    # Research scope and documentation
 ├── pyproject.toml           # Package metadata and pytest configuration

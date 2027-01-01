@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "QC-002",
+  "title": "Calculate and Verify Temporal QC Metrics",
+  "category": "qc_metrics",
+  "task_type": "temporal_qc",
+  "description": "Construct a deterministic synthetic 4D array along the trailing temporal axis (axis=-1) including zero-std and zero-mean voxels, then compute temporal mean, std, tSNR, CV, zero-denominator counts, and per-volume mean intensities.",
+  "is_synthetic": true,
+  "data_notice": "SYNTHETIC BENCHMARK DATA - NOT REAL MRI DATA",
+  "inputs": {
+    "shape": [2, 2, 1, 4],
+    "voxel_time_series": [
+      [10.0, 12.0, 14.0, 16.0],
+      [20.0, 20.0, 20.0, 20.0],
+      [0.0, 0.0, 0.0, 0.0],
+      [8.0, 10.0, 10.0, 12.0]
+    ]
+  },
+  "required_output_fields": [
+    "temporal_axis",
+    "num_volumes",
+    "temporal_mean_summary_mean",
+    "temporal_std_summary_mean",
+    "tsnr_summary_mean",
+    "tsnr_zero_denom_count",
+    "cv_summary_mean",
+    "cv_zero_denom_count",
+    "volume_means"
+  ],
+  "reused_modules": [
+    "aura_research.qc.temporal_metrics"
+  ],
+  "limitations": [
+    "Uses a 4-voxel synthetic 4D array for exact numerical verification only.",
+    "Raw temporal SNR (tSNR) is not a universally valid measure of ASL perfusion quality."
+  ]
+}

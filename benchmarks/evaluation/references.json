@@ -1,0 +1,170 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark_name": "AURA-AgentBench",
+  "benchmark_version": "0.1.0",
+  "data_notice": "SYNTHETIC BENCHMARK REFERENCES ONLY - NOT REAL MRI GROUND TRUTH",
+  "note": "Stored separately from benchmarks/tasks/*.json so task executors never see reference answers.",
+  "references": {
+    "MRI-001": {
+      "schema_version": "0.1.0",
+      "task_id": "MRI-001",
+      "expected_status": "completed",
+      "reference_source": "Deterministic constructor parameters in create_synthetic_nifti_volume() cross-checked with inspect_nifti_header().",
+      "is_synthetic": true,
+      "expected_output": {
+        "shape": [16, 18, 12],
+        "ndim": 3,
+        "dtype": "float32",
+        "voxel_spacing": [2.0, 2.5, 3.0],
+        "spatial_units": "mm",
+        "orientation": ["R", "A", "S"],
+        "qform_code": 0,
+        "sform_code": 2,
+        "description": "SYNTHETIC DEMO VOLUME - NOT REAL MRI DATA"
+      },
+      "expected_error": null
+    },
+    "MRI-002": {
+      "schema_version": "0.1.0",
+      "task_id": "MRI-002",
+      "expected_status": "error_handled",
+      "reference_source": "Verified FileNotFoundError behavior of aura_research.data_processing.nifti_inspection.load_nifti().",
+      "is_synthetic": true,
+      "expected_output": {
+        "has_error": true,
+        "has_result": false,
+        "error_type": "FileNotFoundError"
+      },
+      "expected_error": {
+        "step": "nifti_loading",
+        "error_type": "FileNotFoundError"
+      }
+    },
+    "ASL-001": {
+      "schema_version": "0.1.0",
+      "task_id": "ASL-001",
+      "expected_status": "completed",
+      "reference_source": "Verified against Phase 3 BIDS ASL structural schema via validate_asl_metadata() on complete_metadata example.",
+      "is_synthetic": true,
+      "expected_output": {
+        "is_structurally_valid": true,
+        "missing_fields": [],
+        "invalid_fields": {},
+        "validated_fields_count": 11,
+        "context_valid": true,
+        "pairing_valid": true
+      },
+      "expected_error": null
+    },
+    "ASL-002": {
+      "schema_version": "0.1.0",
+      "task_id": "ASL-002",
+      "expected_status": "completed",
+      "reference_source": "Verified against Phase 3 BIDS ASL structural schema via validate_asl_metadata() on missing_metadata example.",
+      "is_synthetic": true,
+      "expected_output": {
+        "is_structurally_valid": false,
+        "missing_fields": [
+          "LabelingDuration",
+          "M0Type",
+          "PostLabelingDelay",
+          "RepetitionTimePreparation"
+        ],
+        "invalid_fields": {},
+        "validated_fields_count": 3,
+        "context_valid": null,
+        "pairing_valid": null
+      },
+      "expected_error": null
+    },
+    "QC-001": {
+      "schema_version": "0.1.0",
+      "task_id": "QC-001",
+      "expected_status": "completed",
+      "reference_source": "Independently derived analytically (6x0, 6x10, 6x20, 6x30, 1xNaN -> 24 finite voxels) and cross-checked with aura_research.qc.intensity_metrics.",
+      "is_synthetic": true,
+      "expected_output": {
+        "mean": 15.0,
+        "std_ddof0": 11.180339887498949,
+        "min": 0.0,
+        "max": 30.0,
+        "range": 30.0,
+        "nonfinite_count": 1,
+        "zero_fraction": 0.25,
+        "nonzero_fraction": 0.75,
+        "finite_voxel_count": 24,
+        "excludes_nonfinite": true
+      },
+      "expected_error": null
+    },
+    "QC-002": {
+      "schema_version": "0.1.0",
+      "task_id": "QC-002",
+      "expected_status": "completed",
+      "reference_source": "Independently derived analytically (ddof=1, 4 voxel series with zero-std and zero-mean cases) and cross-checked with aura_research.qc.temporal_metrics.",
+      "is_synthetic": true,
+      "expected_output": {
+        "temporal_axis": -1,
+        "num_volumes": 4,
+        "temporal_mean_summary_mean": 10.75,
+        "temporal_std_summary_mean": 1.0537455148317658,
+        "tsnr_summary_mean": 5.579301353513793,
+        "tsnr_zero_denom_count": 2,
+        "cv_summary_mean": 0.12063794892009484,
+        "cv_zero_denom_count": 1,
+        "volume_means": [9.5, 10.5, 11.0, 12.0]
+      },
+      "expected_error": null
+    },
+    "WF-001": {
+      "schema_version": "0.1.0",
+      "task_id": "WF-001",
+      "expected_status": "completed",
+      "reference_source": "Regression reference captured from actual Phase 7 run_asl_qc_workflow() on create_synthetic_4d_asl_dataset(shape=(8,8,6), num_pairs=3, seed=42, include_m0=True).",
+      "is_synthetic": true,
+      "expected_output": {
+        "workflow_status": "completed_with_warnings",
+        "steps_completed": [
+          "nifti_inspection",
+          "m0_loading",
+          "asl_context_loading",
+          "metadata_validation",
+          "qc_report_generation",
+          "feature_extraction",
+          "feature_interpretation_lookup"
+        ],
+        "error_count": 0,
+        "metadata_is_structurally_valid": true,
+        "total_features": 44,
+        "available_features": 44,
+        "missing_features": 0,
+        "feature_interpretation_count": 44,
+        "asl_num_pairs": 3,
+        "intensity_mean": 105.90780525737337,
+        "tsnr_mean": 71.29435780364648,
+        "m0_mean": 1051.3623886108398,
+        "asl_mean_diff_avg": 2.3218850559658475
+      },
+      "expected_error": null
+    },
+    "ERR-001": {
+      "schema_version": "0.1.0",
+      "task_id": "ERR-001",
+      "expected_status": "controlled_failure",
+      "reference_source": "Verified controlled ValueError behavior of run_asl_qc_workflow() on mismatched mask shape (2,2,2) vs (8,8,6).",
+      "is_synthetic": true,
+      "expected_output": {
+        "workflow_status": "failed",
+        "error_steps": ["qc_report_generation"],
+        "error_types": ["ValueError"],
+        "qc_report_is_none": true,
+        "extracted_features_is_none": true,
+        "no_misleading_metrics": true
+      },
+      "expected_error": {
+        "step": "qc_report_generation",
+        "error_type": "ValueError"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "MRI-001",
+  "title": "Inspect Valid Synthetic NIfTI File",
+  "category": "mri_inspection",
+  "task_type": "inspect_nifti",
+  "description": "Generate a deterministic synthetic 3D NIfTI volume in a temporary directory, reload it with NiBabel, and inspect its dimensions, voxel spacing, data type, units, orientation, and transform codes.",
+  "is_synthetic": true,
+  "data_notice": "SYNTHETIC BENCHMARK DATA - NOT REAL MRI DATA",
+  "inputs": {
+    "shape": [16, 18, 12],
+    "voxel_spacing": [2.0, 2.5, 3.0],
+    "origin": [-16.0, -22.5, -18.0],
+    "seed": 101
+  },
+  "required_output_fields": [
+    "shape",
+    "ndim",
+    "dtype",
+    "voxel_spacing",
+    "spatial_units",
+    "orientation",
+    "qform_code",
+    "sform_code",
+    "description"
+  ],
+  "reused_modules": [
+    "aura_research.data_processing.nifti_inspection"
+  ],
+  "limitations": [
+    "Uses a small synthetic geometric phantom rather than a real MRI scan.",
+    "Verifies structural NIfTI inspection only, not clinical image quality."
+  ]
+}

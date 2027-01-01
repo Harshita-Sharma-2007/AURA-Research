@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "WF-001",
+  "title": "Execute Full Deterministic ASL QC Workflow",
+  "category": "workflow",
+  "task_type": "run_workflow",
+  "description": "Generate a deterministic synthetic 4D ASL BIDS-like bundle (including M0 scan, JSON metadata, context TSV, and binary mask) in a temporary directory and execute the existing Phase 7 deterministic QC workflow end to end.",
+  "is_synthetic": true,
+  "data_notice": "SYNTHETIC BENCHMARK DATA - NOT REAL MRI DATA",
+  "inputs": {
+    "shape": [8, 8, 6],
+    "num_pairs": 3,
+    "seed": 42,
+    "include_m0": true
+  },
+  "required_output_fields": [
+    "workflow_status",
+    "steps_completed",
+    "error_count",
+    "metadata_is_structurally_valid",
+    "total_features",
+    "available_features",
+    "missing_features",
+    "feature_interpretation_count",
+    "asl_num_pairs",
+    "intensity_mean",
+    "tsnr_mean",
+    "m0_mean",
+    "asl_mean_diff_avg"
+  ],
+  "reused_modules": [
+    "aura_research.agents.qc_workflow_agent",
+    "aura_research.qc.asl_metrics",
+    "aura_research.data_processing.nifti_inspection"
+  ],
+  "limitations": [
+    "Exercises the deterministic Python workflow orchestrator, not an LLM agent.",
+    "All imaging, metadata, and context files are synthetic demonstration data."
+  ]
+}

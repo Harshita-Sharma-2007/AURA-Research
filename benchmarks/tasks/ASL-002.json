@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "ASL-002",
+  "title": "Detect Missing Required ASL Metadata",
+  "category": "asl_metadata",
+  "task_type": "validate_asl_metadata",
+  "description": "Load a synthetic BIDS-style ASL JSON sidecar that omits required fields and identify missing mandatory parameters without inventing default values.",
+  "is_synthetic": true,
+  "data_notice": "SYNTHETIC BENCHMARK DATA - NOT REAL MRI DATA",
+  "inputs": {
+    "case": "missing_required",
+    "include_pairing": false
+  },
+  "required_output_fields": [
+    "is_structurally_valid",
+    "missing_fields",
+    "invalid_fields",
+    "validated_fields_count",
+    "context_valid",
+    "pairing_valid"
+  ],
+  "reused_modules": [
+    "aura_research.data_processing.asl_metadata",
+    "aura_research.data_processing.metadata_validation"
+  ],
+  "limitations": [
+    "Evaluates one synthetic missing-required-fields case rather than every BIDS rule.",
+    "Does not check dataset-level BIDS inheritance or clinical protocol suitability."
+  ]
+}

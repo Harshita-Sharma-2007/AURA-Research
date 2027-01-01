@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "QC-001",
+  "title": "Calculate and Verify Intensity QC Metrics",
+  "category": "qc_metrics",
+  "task_type": "intensity_qc",
+  "description": "Construct a deterministic synthetic 3D numeric array containing exact intensity levels and a NaN voxel, then compute descriptive intensity QC metrics while explicitly excluding non-finite values.",
+  "is_synthetic": true,
+  "data_notice": "SYNTHETIC BENCHMARK DATA - NOT REAL MRI DATA",
+  "inputs": {
+    "shape": [5, 5, 1],
+    "levels": [0.0, 10.0, 20.0, 30.0],
+    "repeats_per_level": 6,
+    "nan_count": 1
+  },
+  "required_output_fields": [
+    "mean",
+    "std_ddof0",
+    "min",
+    "max",
+    "range",
+    "nonfinite_count",
+    "zero_fraction",
+    "nonzero_fraction",
+    "finite_voxel_count",
+    "excludes_nonfinite"
+  ],
+  "reused_modules": [
+    "aura_research.qc.intensity_metrics"
+  ],
+  "limitations": [
+    "Operates on a small deterministic numerical array, not real MRI voxel intensities.",
+    "Descriptive statistics do not define clinical pass/fail thresholds."
+  ]
+}

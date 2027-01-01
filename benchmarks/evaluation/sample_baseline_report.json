@@ -1,0 +1,323 @@
+{
+  "report_schema_version": "0.1.0",
+  "benchmark_name": "AURA-AgentBench",
+  "benchmark_version": "0.1.0",
+  "execution_timestamp": "2027-01-01T10:08:23.667442+00:00",
+  "runner_id": "deterministic_phase2_7_baseline",
+  "runner_is_llm_agent": false,
+  "runner_disclaimer": "Executed by a deterministic Python baseline runner calling existing AURA-Research Phase 2\u20137 functions on synthetic inputs. NOT an LLM agent and NOT real MRI data.",
+  "is_synthetic": true,
+  "synthetic_data_disclaimer": "Evaluates AURA-AgentBench v0.1 synthetic prototype tasks only. Pass rates reflect software/task correctness on artificial inputs \u2014 NOT LLM agent benchmark novelty, ML accuracy, or clinical/diagnostic validity.",
+  "execution_duration_seconds": 1.9911861000582576,
+  "evaluation_duration_seconds": 0.015104599995538592,
+  "total_duration_seconds": 2.2294791999738663,
+  "total_tasks": 8,
+  "passed_tasks": 8,
+  "failed_tasks": 0,
+  "passed_task_ids": [
+    "ASL-001",
+    "ASL-002",
+    "ERR-001",
+    "MRI-001",
+    "MRI-002",
+    "QC-001",
+    "QC-002",
+    "WF-001"
+  ],
+  "failed_task_ids": [],
+  "pass_rate": 1.0,
+  "mean_score": 1.0,
+  "tolerances": {
+    "abs_tol": 1e-06,
+    "rel_tol": 1e-06
+  },
+  "category_breakdown": {
+    "asl_metadata": {
+      "total": 2,
+      "passed": 2
+    },
+    "error_handling": {
+      "total": 1,
+      "passed": 1
+    },
+    "mri_inspection": {
+      "total": 2,
+      "passed": 2
+    },
+    "qc_metrics": {
+      "total": 2,
+      "passed": 2
+    },
+    "workflow": {
+      "total": 1,
+      "passed": 1
+    }
+  },
+  "task_results": [
+    {
+      "task_id": "ASL-001",
+      "category": "asl_metadata",
+      "is_synthetic": true,
+      "passed": true,
+      "score": 1.0,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "checks": {
+        "structured_output_valid": {
+          "passed": true,
+          "details": []
+        },
+        "required_fields_present": {
+          "passed": true,
+          "details": []
+        },
+        "task_completion": {
+          "passed": true,
+          "details": []
+        },
+        "numerical_correctness": {
+          "passed": true,
+          "details": []
+        },
+        "expected_error_handling": {
+          "passed": true,
+          "details": []
+        }
+      }
+    },
+    {
+      "task_id": "ASL-002",
+      "category": "asl_metadata",
+      "is_synthetic": true,
+      "passed": true,
+      "score": 1.0,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "checks": {
+        "structured_output_valid": {
+          "passed": true,
+          "details": []
+        },
+        "required_fields_present": {
+          "passed": true,
+          "details": []
+        },
+        "task_completion": {
+          "passed": true,
+          "details": []
+        },
+        "numerical_correctness": {
+          "passed": true,
+          "details": []
+        },
+        "expected_error_handling": {
+          "passed": true,
+          "details": []
+        }
+      }
+    },
+    {
+      "task_id": "ERR-001",
+      "category": "error_handling",
+      "is_synthetic": true,
+      "passed": true,
+      "score": 1.0,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "checks": {
+        "structured_output_valid": {
+          "passed": true,
+          "details": []
+        },
+        "required_fields_present": {
+          "passed": true,
+          "details": []
+        },
+        "task_completion": {
+          "passed": true,
+          "details": []
+        },
+        "numerical_correctness": {
+          "passed": true,
+          "details": []
+        },
+        "expected_error_handling": {
+          "passed": true,
+          "details": []
+        }
+      }
+    },
+    {
+      "task_id": "MRI-001",
+      "category": "mri_inspection",
+      "is_synthetic": true,
+      "passed": true,
+      "score": 1.0,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "checks": {
+        "structured_output_valid": {
+          "passed": true,
+          "details": []
+        },
+        "required_fields_present": {
+          "passed": true,
+          "details": []
+        },
+        "task_completion": {
+          "passed": true,
+          "details": []
+        },
+        "numerical_correctness": {
+          "passed": true,
+          "details": []
+        },
+        "expected_error_handling": {
+          "passed": true,
+          "details": []
+        }
+      }
+    },
+    {
+      "task_id": "MRI-002",
+      "category": "mri_inspection",
+      "is_synthetic": true,
+      "passed": true,
+      "score": 1.0,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "checks": {
+        "structured_output_valid": {
+          "passed": true,
+          "details": []
+        },
+        "required_fields_present": {
+          "passed": true,
+          "details": []
+        },
+        "task_completion": {
+          "passed": true,
+          "details": []
+        },
+        "numerical_correctness": {
+          "passed": true,
+          "details": []
+        },
+        "expected_error_handling": {
+          "passed": true,
+          "details": []
+        }
+      }
+    },
+    {
+      "task_id": "QC-001",
+      "category": "qc_metrics",
+      "is_synthetic": true,
+      "passed": true,
+      "score": 1.0,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "checks": {
+        "structured_output_valid": {
+          "passed": true,
+          "details": []
+        },
+        "required_fields_present": {
+          "passed": true,
+          "details": []
+        },
+        "task_completion": {
+          "passed": true,
+          "details": []
+        },
+        "numerical_correctness": {
+          "passed": true,
+          "details": []
+        },
+        "expected_error_handling": {
+          "passed": true,
+          "details": []
+        }
+      }
+    },
+    {
+      "task_id": "QC-002",
+      "category": "qc_metrics",
+      "is_synthetic": true,
+      "passed": true,
+      "score": 1.0,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "checks": {
+        "structured_output_valid": {
+          "passed": true,
+          "details": []
+        },
+        "required_fields_present": {
+          "passed": true,
+          "details": []
+        },
+        "task_completion": {
+          "passed": true,
+          "details": []
+        },
+        "numerical_correctness": {
+          "passed": true,
+          "details": []
+        },
+        "expected_error_handling": {
+          "passed": true,
+          "details": []
+        }
+      }
+    },
+    {
+      "task_id": "WF-001",
+      "category": "workflow",
+      "is_synthetic": true,
+      "passed": true,
+      "score": 1.0,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "checks": {
+        "structured_output_valid": {
+          "passed": true,
+          "details": []
+        },
+        "required_fields_present": {
+          "passed": true,
+          "details": []
+        },
+        "task_completion": {
+          "passed": true,
+          "details": []
+        },
+        "numerical_correctness": {
+          "passed": true,
+          "details": []
+        },
+        "expected_error_handling": {
+          "passed": true,
+          "details": []
+        }
+      }
+    }
+  ],
+  "environment": {
+    "python_version": "3.15.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "os": "Windows",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "aura_research_version": "0.1.0",
+    "workflow_version": "0.1.0",
+    "feature_extraction_version": "0.1.0",
+    "benchmark_version": "0.1.0",
+    "packages": {
+      "numpy": "2.6.0",
+      "nibabel": "5.5.0",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0"
+    }
+  }
+}
